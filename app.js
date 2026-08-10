@@ -1,0 +1,32 @@
+const months=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const weekdays=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const start=new Date(2026,7,10),end=new Date(2027,7,9);let selected=new Date(start),filter='Todos';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const key=d=>`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+const target=d=>months[(d.getMonth()+1)%12];
+const task=(kind,title,detail)=>({kind,title,detail});
+function tasksFor(d){const n=d.getDate(),w=d.getDay(),t=target(d),a=[];
+ if(w===0)return[task('Geral','Plantão leve de stories','Publicar somente se houver movimento, campanha, data importante ou conteúdo oportuno.')];
+ if(w===6)return[task('Geral','Cobertura e banco de conteúdo','Registrar atividades reais quando houver e guardar fotos e vídeos nas pastas corretas.')];
+ a.push(task('Geral','Conferência diária','Verificar se as publicações programadas entraram no ar e corrigir imediatamente qualquer falha.'));
+ a.push(task('Geral','Stories do dia','Publicar até 8 stories reais: bom dia, movimento, bastidores, campanha, interação e chamada para contato.'));
+ if(n<=5){a.push(task('Entrega',`Pesquisa para ${t}`,'Levantar datas sazonais, campanhas, novidades e prioridades do próximo mês.'));a.push(task('Evolutec','Definir cursos prioritários','Selecionar cursos, provas reais, alunos e temas de empregabilidade que entrarão no calendário.'));a.push(task('Clínica Estelita','Definir serviços prioritários','Selecionar tratamentos, dúvidas, profissionais e temas de saúde bucal do calendário.'))}
+ else if(n<=10){a.push(task('Entrega',`Calendário editorial de ${t}`,'Definir data, formato, tema e objetivo de cada publicação das duas empresas.'));a.push(task('Geral','Mapear gravações','Listar pessoas, locais, cenas e materiais necessários para produzir todo o mês.'))}
+ else if(n<=15){a.push(task('Entrega','Roteiros, textos e legendas',`Escrever Reels, artes, chamadas e legendas de ${t}. Nada deve ficar apenas como ideia.`));a.push(task('Geral','Preparar captação','Confirmar participantes, horários e ordem das gravações das duas empresas.'))}
+ else if(n<=20){if(w===1||w===3||w===5)a.push(task('Evolutec','Captação na Evolutec','Gravar cursos, alunos, professores, depoimentos, bastidores e conteúdos sazonais.'));else a.push(task('Clínica Estelita','Captação na Clínica','Gravar profissionais, serviços, dicas, dúvidas frequentes, estrutura e depoimentos autorizados.'));a.push(task('Geral','Organizar arquivos','Nomear e separar os materiais por empresa, conteúdo e data de publicação.'))}
+ else if(n<=25){a.push(task('Entrega','Produção e edição',`Criar as artes, capas e Reels de ${t}, seguindo o calendário já aprovado.`));a.push(task('Geral','Revisão técnica','Conferir nomes, datas, ortografia, áudio, identidade visual e chamadas para ação.'))}
+ else if(n<=28){a.push(task('Entrega','Apresentação para aprovação',`Entregar todo o conteúdo de ${t}, registrar correções e finalizar no mesmo ciclo.`));a.push(task('Geral','Fechar pendências','Nenhuma arte, vídeo, legenda ou data sazonal poderá avançar incompleta.'))}
+ else{a.push(task('Entrega',`Programação completa de ${t}`,'Programar de uma só vez todos os posts e Reels do próximo mês nos perfis corretos.'));a.push(task('Geral','Conferência final','Revisar horários, capas, legendas, áudios, marcações e o roteiro diário de stories.'))}
+ if(w===3)a.push(task('Entrega','Apresentação semanal','Mostrar à Direção o que foi concluído, o que está em produção e qualquer risco de atraso.'));
+ if(w===5)a.push(task('Geral','Fechamento da semana','Conferir entregas, organizar pastas e garantir que a próxima etapa já pode começar.'));return a}
+const allDays=[];for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1))allDays.push(new Date(d));
+const monthKeys=[...new Set(allDays.map(d=>`${d.getFullYear()}-${d.getMonth()}`))];
+monthKeys.forEach(k=>{let[y,m]=k.split('-').map(Number),o=document.createElement('option');o.value=k;o.textContent=`${months[m]} de ${y}`;monthSelect.append(o)});
+const phaseData=[['01–05','Pesquisa','Datas sazonais, campanhas e prioridades'],['06–10','Calendário','Temas, formatos, datas e responsáveis'],['11–15','Roteiros','Textos, legendas e plano de gravação'],['16–20','Captação','Vídeos, fotos, alunos e profissionais'],['21–25','Produção','Artes, capas e edição dos Reels'],['26–28','Aprovação','Apresentação, revisão e correções'],['29–31','Programação','Todos os posts e Reels do próximo mês']];
+phases.innerHTML=phaseData.map((p,i)=>`<article><b>${p[0]}</b><small>ETAPA ${i+1}</small><h3>${p[1]}</h3><p>${p[2]}</p></article>`).join('');
+function render(){let mk=`${selected.getFullYear()}-${selected.getMonth()}`;monthSelect.value=mk;workMonth.textContent=months[selected.getMonth()];targetMonth.textContent=target(selected);year.textContent=selected.getFullYear();dateTitle.textContent=`${weekdays[selected.getDay()]}, ${selected.getDate()} de ${months[selected.getMonth()]}`;
+ const md=allDays.filter(d=>d.getFullYear()===selected.getFullYear()&&d.getMonth()===selected.getMonth());days.innerHTML='<span></span>'.repeat(md[0].getDay())+md.map(d=>`<button data-date="${key(d)}" class="${key(d)===key(selected)?'chosen ':''}${key(d)===key(start)?'today':''}"><b>${d.getDate()}</b>${d.getDay()>0&&d.getDay()<6?'<i></i>':''}</button>`).join('');
+ $$('#days button').forEach(b=>b.onclick=()=>{selected=allDays.find(d=>key(d)===b.dataset.date);render()});let list=tasksFor(selected).filter(t=>filter==='Todos'||t.kind===filter);count.textContent=`${list.length} atividades`;tasks.innerHTML=list.map(t=>`<div class="task ${t.kind.toLowerCase().replaceAll(' ','-')}"><i>${t.kind==='Entrega'?'✓':t.kind==='Evolutec'?'E':t.kind==='Clínica Estelita'?'+':'•'}</i><div><small>${t.kind}</small><h3>${t.title}</h3><p>${t.detail}</p></div></div>`).join('')}
+monthSelect.onchange=()=>{let[y,m]=monthSelect.value.split('-').map(Number);selected=allDays.find(d=>d.getFullYear()===y&&d.getMonth()===m);render()};
+$$('[data-filter]').forEach(b=>b.onclick=()=>{$$('[data-filter]').forEach(x=>x.classList.remove('on'));b.classList.add('on');filter=b.dataset.filter;render()});
+$$('[data-view]').forEach(b=>b.onclick=()=>{$$('[data-view]').forEach(x=>x.classList.remove('on'));b.classList.add('on');agendaView.hidden=b.dataset.view!=='agenda';rulesView.hidden=b.dataset.view!=='regras'});render();

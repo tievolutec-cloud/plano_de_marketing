@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1355d4"><title>Agenda Anual do Marketing</title><meta name="description" content="Cronograma operacional anual da Evolutec Educação e Clínica Estelita."><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><b>A</b><span><strong>Agenda do Marketing</strong><small>Evolutec + Clínica Estelita</small></span></div><nav><button class="on" data-view="agenda">Agenda</button><button data-view="regras">Como funciona</button></nav></header>
+<section class="hero"><div><label>CICLO DE PRODUÇÃO 2026–2027</label><h1>Hoje produzimos o<br><em>próximo mês.</em></h1><p>Uma agenda clara para ninguém se perder, esquecer datas ou deixar conteúdo para a última hora.</p></div><div class="cycle"><small>MÊS DE TRABALHO</small><strong id="workMonth"></strong><i>→</i><small>CONTEÚDO PRODUZIDO</small><strong id="targetMonth"></strong></div></section>
+<main>
+<section id="agendaView">
+  <div class="controls"><label>Mês<select id="monthSelect"></select></label><div class="filters"><button class="on" data-filter="Todos">Todos</button><button data-filter="Geral">Geral</button><button data-filter="Evolutec">Evolutec</button><button data-filter="Clínica Estelita">Clínica</button><button data-filter="Entrega">Entregas</button></div></div>
+  <div class="workspace"><aside class="calendar"><div class="week"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="days" id="days"></div><div class="legend"><span><i></i>Dia útil</span><span><i class="ring"></i>Início da agenda</span></div></aside><article class="day"><div class="dayhead"><div><small id="year"></small><h2 id="dateTitle"></h2></div><b id="count"></b></div><div id="tasks"></div></article></div>
+</section>
+<section id="rulesView" hidden><div class="ruleintro"><small>REGRA PRINCIPAL</small><h2>O conteúdo do mês seguinte fica pronto antes do mês começar.</h2><p>Durante o mês atual, a equipe apenas acompanha as publicações já programadas, mantém os stories reais e produz integralmente o mês seguinte.</p></div><div class="phases" id="phases"></div><div class="always"><h3>Todos os dias</h3><p>Conferir se a publicação programada entrou no ar, produzir stories reais, acompanhar campanhas e guardar novos materiais no banco de conteúdo.</p></div></section>
+</main>
+<footer><span>Agenda válida de 10/08/2026 a 09/08/2027</span><b>Planejar • Produzir • Aprovar • Programar</b></footer>
+<script src="app.js"></script></body></html>
